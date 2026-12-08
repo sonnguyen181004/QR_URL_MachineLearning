@@ -1,0 +1,85 @@
+# QR & URL Phishing Detection
+
+Ứng dụng web cục bộ kiểm tra một URL nhập trực tiếp hoặc giải mã từ ảnh QR. Cùng URL được đưa vào hai nhánh: **XGBoost-A** dùng 47 đặc trưng URL; **XGBoost-B** dùng thêm 23 đặc trưng HTML nếu tải được trang. Dashboard trình bày hai kết quả riêng, đóng góp TreeSHAP có dấu, từ điển 70 đặc trưng, biểu đồ đánh giá và lịch sử kiểm tra cục bộ.
+
+![Pipeline ứng dụng](reports/figures/pipeline.png)
+
+## Chạy ứng dụng
+
+Yêu cầu Python 3.11 trở lên. Mở PowerShell tại thư mục dự án:
+
+```powershell
+git clone https://github.com/sonnguyen181004/QR_URL_MachineLearning.git
+cd QR_URL_MachineLearning
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-web.txt
+python scripts/run_web.py
+```
+
+Mở [http://127.0.0.1:8768/](http://127.0.0.1:8768/). Để thử luồng QR, dùng [ảnh QR mã hóa `https://example.com/`](data/qr_tests/test-example-com-dashboard.png). Dừng máy chủ bằng `Ctrl+C` tại cửa sổ PowerShell chạy lệnh.
+
+Các lệnh trên chạy từ **thư mục gốc dự án**, nơi có `README.md` và thư mục `scripts`. Nếu terminal đang ở thư mục `scripts`, dùng `python .\run_web.py` sau khi đã cài dependencies. Đừng thêm `scripts/` lần nữa tại vị trí này. Nếu gặp lỗi `WinError 10048`, cổng 8768 đang được một tiến trình khác dùng: mở địa chỉ trên để kiểm tra dashboard có sẵn, hoặc chạy `python .\run_web.py --port 8769` và mở `http://127.0.0.1:8769/`.
+
+Kết quả A vẫn hiển thị khi không lấy được HTML; B sẽ báo nguyên nhân chưa chạy. Điểm mô hình chưa được hiệu chỉnh thành xác suất rủi ro thực tế. Không xem một dự đoán “hợp lệ” là chứng nhận website an toàn.
+
+## Dữ liệu và mô hình
+
+Thí nghiệm dùng [CompPhish v4](https://data.mendeley.com/datasets/fmbs4kp9wz/4). Sau khi loại HTML rỗng và URL trùng, 15.343 mẫu được chia theo tên miền đăng ký: train 9.207, validation 3.068, test 3.068. Cả bốn mô hình RF-A, RF-B, XGBoost-A, XGBoost-B dùng cùng phép chia; chỉ XGBoost-A/B được đóng gói cho ứng dụng. Ngưỡng được chọn trên validation, sau đó mới đánh giá test.
+
+| Mô hình | Đầu vào | F1 trên test | FPR trên test |
+|---|---|---:|---:|
+| RF-A | 47 đặc trưng URL | 93,04% | 6,94% |
+| XGBoost-A | 47 đặc trưng URL | 93,67% | 7,61% |
+| RF-B | 47 URL + 23 HTML | 95,49% | 4,85% |
+| XGBoost-B | 47 URL + 23 HTML | 95,96% | 4,05% |
+
+Các chỉ số này chỉ thuộc tập test CompPhish. Chưa có đánh giá độc lập đủ lớn trên website mới. Khi thiếu HTML, mức bao phủ của B giảm và chỉ A có kết quả.
+
+## Cấu trúc repository
+
+```text
+src/app/                         API, suy luận, lịch sử và dashboard
+src/features/compphish_assets/   Bộ trích đặc trưng CompPhish được điều chỉnh
+src/ingestion/                    Kiểm tra và chuẩn hóa URL
+src/qr/                           Giải mã ảnh QR
+src/fetcher/                      Tải HTML có giới hạn
+models/app_compphish_v2/          XGBoost-A/B và manifest phiên bản 2.0.0
+models/experiment_compphish_v2/   Bốn mô hình RF/XGBoost của thí nghiệm
+data/qr_tests/                    Ảnh QR mẫu
+data/processed/compphish/         Bảng 70 đặc trưng và thống kê chuẩn bị
+reports/experiment_compphish_v2/  Cấu hình, phép chia và số liệu đánh giá
+reports/figures/                  Hình dùng trong báo cáo
+docs/                             Báo cáo, kế hoạch và hướng dẫn chi tiết
+scripts/                          Chuẩn bị dữ liệu, huấn luyện, chạy ứng dụng
+tests/                            Kiểm thử tự động
+```
+
+`data/raw/CompPhish`, log và lịch sử SQLite hiện **không nằm trong Git**. Bảng đặc trưng và bốn mô hình nghiên cứu v2 được lưu để tái lập đối chứng. Gói XGBoost-A/B cho ứng dụng có thể chạy ngay sau khi cài dependencies. Mã trích đặc trưng lấy từ bản phát hành CompPhish theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) và đã được chỉnh đường dẫn tài nguyên, danh sách hậu tố miền ngoại tuyến; chi tiết nằm trong báo cáo thực nghiệm.
+
+## Kiểm thử và tái lập thí nghiệm
+
+```powershell
+python -m unittest discover -s tests -q
+python scripts/smoke_web.py  # chạy sau khi khởi động ứng dụng; cần truy cập example.com
+```
+
+Để huấn luyện lại từ bảng 70 đặc trưng đã đưa vào repository, cài `requirements-training.txt` rồi chạy `python scripts/train_compphish.py`. Để tái tạo toàn bộ từ dữ liệu gốc, tải CompPhish v4 từ liên kết trên và giải nén vào `data/raw/CompPhish/CompPhish/`, sau đó chạy theo thứ tự:
+
+```powershell
+python scripts/prepare_compphish.py
+python scripts/train_compphish.py
+python scripts/package_compphish_app.py
+python scripts/build_feature_catalog.py
+```
+
+Lệnh đóng gói sẽ tạo lại hai model ứng dụng và manifest từ kết quả thí nghiệm. Chạy lại kiểm thử trước khi dùng gói mới. Bản phát hành trong repository đã có sẵn model và từ điển đặc trưng.
+
+## Tài liệu
+
+- [Kế hoạch và pipeline](docs/ke-hoach-va-pipeline-compphish.md)
+- [Báo cáo nghiên cứu DOCX](docs/bao-cao-nghien-cuu-qr-phishing-compphish.docx) · [PDF](reports/bao-cao-nghien-cuu-qr-phishing-compphish.pdf)
+- [Báo cáo kết quả và giới hạn](docs/bao-cao-thuc-nghiem-compphish.md)
+- [Hướng dẫn dashboard](docs/ung-dung-compphish-v2.md)
+
+Ứng dụng không tự học lại từ dự đoán. Bước nghiên cứu tiếp theo là đánh giá trên tập URL mới có nhãn được xác minh và đo riêng tỷ lệ lấy được HTML cho B.

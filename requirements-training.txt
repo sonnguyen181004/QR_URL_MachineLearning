@@ -1,0 +1,7 @@
+-r requirements-data.txt
+numpy==2.5.3
+scikit-learn==1.9.1
+xgboost==3.4.1
+joblib
+matplotlib
+python-docx

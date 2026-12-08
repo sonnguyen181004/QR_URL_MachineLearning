@@ -1,0 +1,702 @@
+[
+  {
+    "index": 1,
+    "name": "brand_subdomain",
+    "label_vi": "Có tên thương hiệu trong tên miền phụ",
+    "group": "URL",
+    "category": "Brand-jacking",
+    "definition_en": "Presence of a brand in the subdomain",
+    "rule_en": "Components of a URL (subdomain, domain, top level domain, path, query) are  compared with the entries in sample_brands_new.csv using  fuzzy string matching (similarity threshold as 90), value returned is 1 if similarity is above the threshold for dissimilar domains",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 2,
+    "name": "brand_substring_domain",
+    "label_vi": "Tên miền chứa chuỗi giống thương hiệu",
+    "group": "URL",
+    "category": "Brand-jacking",
+    "definition_en": "Presence of a brand as substring in the domain",
+    "rule_en": "",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 3,
+    "name": "brand_typo_dom",
+    "label_vi": "Tên miền giống tên thương hiệu nhưng sai chính tả",
+    "group": "URL",
+    "category": "Brand-jacking",
+    "definition_en": "Presence of a misspelt brand in the domain",
+    "rule_en": "",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 4,
+    "name": "fake_tld",
+    "label_vi": "Tên thương hiệu được ghép với đuôi miền giả",
+    "group": "URL",
+    "category": "Brand-jacking",
+    "definition_en": "Presence of a brand with fake top-level domain",
+    "rule_en": "",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 5,
+    "name": "brand_in_path_query",
+    "label_vi": "Có tên thương hiệu trong đường dẫn hoặc truy vấn",
+    "group": "URL",
+    "category": "Brand-jacking",
+    "definition_en": "Presence of a brand in the path or query",
+    "rule_en": "",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 6,
+    "name": "dots_path",
+    "label_vi": "Số dấu chấm trong đường dẫn",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of dots in the path of URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 7,
+    "name": "url_more_than_mean",
+    "label_vi": "URL dài hơn trung bình URL phishing của tập train",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "URL length greater than mean length of phishing URLs",
+    "rule_en": "Mean length of all the phishing urls is computed. Value returned in 1 if the url length is more ",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 8,
+    "name": "domain_more_than_mean",
+    "label_vi": "Tên miền dài hơn trung bình tên miền phishing của tập train",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Domain length greater than mean length of phishing domains",
+    "rule_en": "Mean length of all the phishing domains is computed. Value returned in 1 if the domain length is more ",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 9,
+    "name": "gibberish",
+    "label_vi": "Tên miền có chuỗi ký tự khó đọc",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of a nonsense word of length greater than 10",
+    "rule_en": "Hostname evaluated using the provided pre-trained gibberish detection model (gib_model.pkl). Value is 1 if classified as gibberish; otherwise 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 10,
+    "name": "domain_length",
+    "label_vi": "Độ dài tên miền",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Length of the domain ",
+    "rule_en": "",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 11,
+    "name": "url_length",
+    "label_vi": "Độ dài toàn URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Total length of the URL",
+    "rule_en": "",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 12,
+    "name": "url_contains_ip",
+    "label_vi": "URL chứa địa chỉ IP",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of an IP address in the URL",
+    "rule_en": "The hostname is extracted and evaluated against regular expressions for standard IPv4, hexadecimal IPv4, decimal integer IP, and IPv6 formats. Value is assigned 1 in case of match otherwise 0",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 13,
+    "name": "presence_of_url_shortner",
+    "label_vi": "URL dùng dịch vụ rút gọn liên kết",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of a URL shortening service in the domain",
+    "rule_en": "The registered domain (or hostname) is compared against a predefined list of known URL shortening services stored in shortUrls.txt. The feature is assigned 1 if a match is found; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 14,
+    "name": "special_characters_count",
+    "label_vi": "Tổng số ký tự đặc biệt trong URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Total number of special characters in the URL",
+    "rule_en": "Number of special characters within the specified list of ('@', ',', '$', '%20', '&', '=', '%', '?', '_', '-', ';')",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 15,
+    "name": "no_of_at",
+    "label_vi": "Số ký tự @",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘@’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 16,
+    "name": "no_of_comma",
+    "label_vi": "Số dấu phẩy",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘,’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 17,
+    "name": "no_of_dollar",
+    "label_vi": "Số ký tự đô la",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘$’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 18,
+    "name": "no_of_semicolon",
+    "label_vi": "Số dấu chấm phẩy",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘;’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 19,
+    "name": "no_of_space",
+    "label_vi": "Số khoảng trắng hoặc ký tự @ theo mã trích gốc",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of spaces in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 20,
+    "name": "no_of_ampersand",
+    "label_vi": "Số ký tự &",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘&’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 21,
+    "name": "no_of_dots",
+    "label_vi": "Số dấu chấm",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of dots in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 22,
+    "name": "no_of_equal",
+    "label_vi": "Số dấu bằng",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘=’ signs in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 23,
+    "name": "no_of_percent",
+    "label_vi": "Số ký tự phần trăm",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘%’ characters in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 24,
+    "name": "no_of_underscore",
+    "label_vi": "Số dấu gạch dưới",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘_’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 25,
+    "name": "no_of_hyphen",
+    "label_vi": "Số dấu gạch nối",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘-’ characters in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 26,
+    "name": "no_of_questionmark",
+    "label_vi": "Số dấu hỏi",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘?’ symbols in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 27,
+    "name": "no_of_colon",
+    "label_vi": "Số dấu hai chấm",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘:’ characters in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 28,
+    "name": "no_of_slashes_inpath",
+    "label_vi": "Số dấu gạch chéo trong đường dẫn",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘/’ characters in the URL path",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 29,
+    "name": "has_asterisk",
+    "label_vi": "Có ký tự dấu sao",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of ‘*’ in the URL",
+    "rule_en": "Value is 1 if symbol '*' is present in the URL",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 30,
+    "name": "has_or",
+    "label_vi": "Có ký tự gạch đứng",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of ‘’|’ in the URL",
+    "rule_en": "Value is 1 if symbol '|' is present in the URL",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 31,
+    "name": "has_embedded_url",
+    "label_vi": "Có dấu hiệu URL lồng trong URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of hidden URL in query",
+    "rule_en": "The feature is assigned 1 if the URL contains multiple occurrences of the http:// or https:// protocol tokens, indicating possible protocol embedding",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 32,
+    "name": "uses_https",
+    "label_vi": "URL sử dụng HTTPS",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Indicates whether the URL uses HTTPS scheme",
+    "rule_en": "1 is assigned if the URL uses HTTPS scheme;0 otherwise",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 33,
+    "name": "num_query_params",
+    "label_vi": "Số tham số truy vấn",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Number of URL query parameters",
+    "rule_en": "Number of query parameters in the URL query string. A value of 0 is assigned when no query parameters are present.",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 34,
+    "name": "numeric_proportion",
+    "label_vi": "Tỷ lệ chữ số trong URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Proportion of digits in the URL",
+    "rule_en": "Ratio of numeric characters (0–9) to the total number of characters in the URL. A value of 0 is assigned for empty URLs",
+    "type": "Numerical (real-valued)"
+  },
+  {
+    "index": 35,
+    "name": "url_entropy",
+    "label_vi": "Độ hỗn loạn ký tự URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Shannon entropy of the URL",
+    "rule_en": "Computed using Shannon entropy by calculating the frequency distribution of characters in the URL. Empty URLs are assigned a value of 0",
+    "type": "Numerical (real-valued)"
+  },
+  {
+    "index": 36,
+    "name": "hostname_digit_ratio",
+    "label_vi": "Tỷ lệ chữ số trong hostname",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Ratio of digits in the hostname",
+    "rule_en": "ratio of digits in the hostname to the total number of characters in the hostname. 0 assigned for empty hostnames",
+    "type": "Numerical (real-valued)"
+  },
+  {
+    "index": 37,
+    "name": "has_redirections",
+    "label_vi": "Có mẫu chuyển hướng trong chuỗi URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of potential external redirection pattern  i.e., multiple occurances of '//' in the URL",
+    "rule_en": "Value is 1 if '//' is present anywhere beyond the protocol delimiter (Eg- https://www.amazon.shopping.com/login/url=http://www.newsite.ru)",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 38,
+    "name": "has_punycode",
+    "label_vi": "Hostname có mã Punycode",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of Punycode in the URL",
+    "rule_en": "The hostname is examined for the presence of the Punycode prefix xn--, which indicates an Internationalized Domain Name (IDN). The feature is assigned 1 if the prefix is present; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 39,
+    "name": "count_www",
+    "label_vi": "Số lần xuất hiện www",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘www’ occurrences in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 40,
+    "name": "count_com",
+    "label_vi": "Số lần xuất hiện com",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Count of ‘com’ occurrences in the URL",
+    "rule_en": "",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 41,
+    "name": "url_has_high_risk_extension",
+    "label_vi": "URL có đuôi tệp rủi ro",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of high-risk file extensions (e.g., .exe, .zip)",
+    "rule_en": " value is 1 in case of the presence of predefined downloadable or executable file extensions in the URL. The list is- \".exe\", \".msi\", \".bat\", \".cmd\", \".vbs\", \".ps1\", \".jar\", \".scr\", \".app\", \".dmg\", \".pkg\", \".sh\", \".run\", \".bin\", \".py\", \".air\", \".apk\", \".elf\", \".zip\", \".rar\", \".7z\"",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 42,
+    "name": "has_explicit_port",
+    "label_vi": "URL ghi rõ số cổng",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Indicates whether an explicit port is specified",
+    "rule_en": "detects whether a URL explicitly specifies a port number. Example-  https://example.com:8080/login",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 43,
+    "name": "total_words_url",
+    "label_vi": "Số từ tách được trong URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Total number of words in the URL",
+    "rule_en": "Splits a URL into a list of alphanumeric (and underscore) tokens by using non-word characters as delimiters and calculates the corresponding feature value.",
+    "type": "Numerical (count-based)"
+  },
+  {
+    "index": 44,
+    "name": "average_length_of_words",
+    "label_vi": "Độ dài trung bình của các từ URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Average length of words in the URL",
+    "rule_en": "",
+    "type": "Numerical (real-valued)"
+  },
+  {
+    "index": 45,
+    "name": "longest_word_length",
+    "label_vi": "Độ dài từ dài nhất trong URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Length of the longest word in the URL",
+    "rule_en": "",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 46,
+    "name": "shortest_word_length",
+    "label_vi": "Độ dài từ ngắn nhất trong URL",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Length of the shortest word in the URL",
+    "rule_en": "",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 47,
+    "name": "presence_of_free_hosting",
+    "label_vi": "URL dùng dịch vụ hosting miễn phí",
+    "group": "URL",
+    "category": "URL-based",
+    "definition_en": "Presence of a known free hosting domain",
+    "rule_en": "The domain is compared against a predefined list of free hosting service providers stored in free_hosting_services.txt. The value is assigned 1 if a match is found; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 48,
+    "name": "no_of_forms",
+    "label_vi": "Số biểu mẫu trên trang",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Number of form elements on the webpage",
+    "rule_en": "",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 49,
+    "name": "no_of_Images",
+    "label_vi": "Số ảnh trên trang",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Total number of images in the webpage",
+    "rule_en": "",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 50,
+    "name": "no_of_hyperlinks",
+    "label_vi": "Tổng số liên kết trong HTML",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Total number of hyperlinks in the webpage",
+    "rule_en": "Computed as the total number of hyperlinks obtained from all HTML elements containing href, src, and form action attributes, excluding duplicate counting.",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 51,
+    "name": "no_of_external_links",
+    "label_vi": "Số liên kết ra miền ngoài",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Number of Hyperlinks redirecting to external domains",
+    "rule_en": "Number of resolved hyperlinks whose registered domain (netloc) differs from that of the webpage. Relative URLs are first converted to absolute URLs",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 52,
+    "name": "no_of_internal_links",
+    "label_vi": "Số liên kết trong cùng miền",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Number of Hyperlinks directing to the same domain",
+    "rule_en": "Number of resolved hyperlinks whose registered domain (netloc) matches that of the webpage. Relative URLs are first converted to absolute URLs",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 53,
+    "name": "no_of_null_links",
+    "label_vi": "Số liên kết không có đích hợp lệ",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Number of Hyperlinks with no valid target",
+    "rule_en": "Total number of empty and self-referencing hyperlinks, including links with values \"\", \"null\", \"javascript:void(0)\", or \"#\".",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 54,
+    "name": "no_of_selfreference_links",
+    "label_vi": "Số liên kết tự tham chiếu",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Number of Links pointing to the same resource",
+    "rule_en": "Computed as the number of hyperlinks or form actions whose value is \"#\"",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 55,
+    "name": "no_of_empty_links",
+    "label_vi": "Số liên kết rỗng",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Links with href attribute as empty or ‘#’",
+    "rule_en": "Number of hyperlinks or form actions whose value is \"\", \"null\", or \"javascript:void(0)\"",
+    "type": "Numerical (integer)"
+  },
+  {
+    "index": 56,
+    "name": "EmptyToExternalLinksRatio",
+    "label_vi": "Tỷ lệ liên kết rỗng so với liên kết ngoài",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Number of Ratio between empty and external links",
+    "rule_en": "Ratio of no_of_empty_links to no_of_external_links. A value of 0 is assigned when no external links are present.",
+    "type": "Numerical (real-valued)"
+  },
+  {
+    "index": 57,
+    "name": "Risky_extensions_In_Html",
+    "label_vi": "HTML có đuôi tệp thực thi hoặc rủi ro",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Presence of suspicious file extensions in HTML content(Example-.exe, .msi, .apk, .bat etc.)",
+    "rule_en": "Value of this feature is 1 if any link in the HTML has downloadable executable file from the list given in feature F41",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 58,
+    "name": "presence_of_shorten_url_html",
+    "label_vi": "HTML có liên kết rút gọn",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Presence of URL shortening service in the HTML code",
+    "rule_en": "The resolved destination URLs extracted from href, src, and form action attributes present in the HTML are compared against the entries in shorUrls.txt. The feature is assigned 1 if at least one shortened URL is present; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 59,
+    "name": "hidden_elements_html",
+    "label_vi": "HTML có thành phần ẩn",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Presence of hidden elements in the webpage",
+    "rule_en": "The feature is assigned 1 if the HTML contains elements hidden through inline CSS (display:none, visibility:hidden) or predefined CSS class names (hidden, hide, invisible); otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 60,
+    "name": "Script_loaded_from_ext_domain",
+    "label_vi": "Script tải từ miền ngoài",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Presence of JavaScript loaded from external domains",
+    "rule_en": "The src attribute of each <script> element is examined. The feature is assigned 1 if at least one external JavaScript file is loaded from a domain different from the webpage's hostname; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 61,
+    "name": "suspicious_inline_js",
+    "label_vi": "HTML có JavaScript nội tuyến đáng ngờ theo quy tắc",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Presence of suspicious inline JavaScript (obfuscation, redirection, keylogging, or suspicious behavior)",
+    "rule_en": "The HTML source is searched  for potentially suspicious JavaScript constructs, i.e- eval(), atob(), repeated string concatenation, keyboard event listeners (keydown), client-side redirection (window.location), and delayed execution (setTimeout() and setInterval()). The feature is assigned 1 if any pattern is detected; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 62,
+    "name": "is_footer_mismatch",
+    "label_vi": "Nội dung chân trang không khớp tên miền",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Footer content mismatch with the domain",
+    "rule_en": "The visible text within the HTML <footer> element is compared with the webpage's domain. The feature is assigned 1 if the footer is present but does not contain the domain; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 63,
+    "name": "is_header_mismatch",
+    "label_vi": "Nội dung đầu trang không khớp tên miền",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Header content mismatch with the domain",
+    "rule_en": "The visible text within the HTML <header> element is compared with the webpage's domain. The feature is assigned 1 if the header is present but does not contain the domain; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 64,
+    "name": "is_copyright_mismatch",
+    "label_vi": "Thông tin bản quyền không khớp tên miền",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Copyright information mismatch with the actual domain",
+    "rule_en": "The text surrounding copyright-related symbols (©, ™, ®) is examined. The feature is assigned 1 if the domain name is not found within the surrounding copyright text; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 65,
+    "name": "is_socials_mismatch",
+    "label_vi": "Liên kết mạng xã hội không khớp tên miền",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Social media links mismatch with the domain",
+    "rule_en": "Hyperlinks to supported social media platforms (Facebook, Twitter/X, LinkedIn, and Instagram) are identified. If present, the feature is assigned 1 when none of the social media URLs contain the webpage's domain name; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 66,
+    "name": "is_favicon_mismatch",
+    "label_vi": "Biểu tượng trang không khớp tên miền",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Favicon mismatch with the domain",
+    "rule_en": "The destination domain of the favicon (<link rel=\"icon\">) is compared with the webpage's domain. The feature is assigned 1 if the favicon is loaded from a different domain; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 67,
+    "name": "has_missing_title",
+    "label_vi": "Trang thiếu tiêu đề hoặc tiêu đề chung chung",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Webpage missing a title tag",
+    "rule_en": "The HTML <title> element is examined. The feature is assigned 1 if the title is missing or matches one of the predefined generic titles (index, home, page, or empty); otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 68,
+    "name": "title_mismatch_with_domain",
+    "label_vi": "Tiêu đề không chứa tên miền chính",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Title mismatch with the domain name",
+    "rule_en": "The text of the HTML <title> element is compared with the webpage domain name. The feature is assigned 1 if the title does not contain the domain; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 69,
+    "name": "has_inline_event_handlers",
+    "label_vi": "Thẻ có sự kiện onclick hoặc onmouseover",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Presence of inline event handlers (e.g., onclick or onmouseover) in hyperlink or button elements",
+    "rule_en": "The HTML file is examined for <a> and <button> elements containing inline JavaScript event handler attributes (onclick or onmouseover). The feature is assigned 1 if at least one such element is detected; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  },
+  {
+    "index": 70,
+    "name": "form_action_external",
+    "label_vi": "Biểu mẫu gửi dữ liệu ra miền ngoài",
+    "group": "HTML",
+    "category": "Content-based",
+    "definition_en": "Form action attribute submitting data to an external domain",
+    "rule_en": "The action attribute of each HTML <form> element is resolved to an absolute URL using urljoin(). The destination domain is compared with the webpage's hostname. The feature is assigned 1 if at least one form submits to a different domain; otherwise, 0.",
+    "type": "Boolean (0/1)"
+  }
+]

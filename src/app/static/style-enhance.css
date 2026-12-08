@@ -1,0 +1,34 @@
+/* Readability and the signed SHAP contribution view. */
+:root{font-size:15px}
+.nav-item{font-size:14px;padding:15px 14px}
+.breadcrumb,.top-pill,.button,.hero p,.page-heading p,.step-heading p,.field-label,.source-tab,input[type=text],input[type=search],select,input[type=file],.input-hint,.status-box,.model-result p,.chart-footnote,.section-note,.feature-item h3,.feature-item p,.feature-item code,.feature-item details,.feature-summary span,.table-tools,td{font-size:13px}
+.hero p{max-width:580px}
+.kpi-label,.kpi small,.info-strip p,.model-name,.score-line small,.comparison-row,.shap-note{font-size:12px}
+.kpi strong{font-size:34px}
+.section-head h2,.card-heading h2{font-size:21px}
+.page-heading h1{font-size:35px}
+.step-heading h2{font-size:19px}
+.model-result h3{font-size:16px;line-height:1.4}
+.model-results{gap:15px}
+.model-result{padding:20px;box-shadow:0 6px 16px #16405b0a;transition:transform .2s,box-shadow .2s}
+.model-result:hover{transform:translateY(-3px);box-shadow:0 13px 24px #16405b14}
+.shap-heading{font-size:17px;margin-top:29px}
+.shap-note{margin-bottom:15px}
+.shap-list{gap:9px}
+.shap-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,38%);gap:16px;align-items:center;border:1px solid #e7eef3;border-radius:11px;padding:12px 15px;background:#fbfdfe;transition:background .2s,border-color .2s,transform .2s}
+.shap-item:hover{background:#f0faf9;border-color:#c5e9e5;transform:translateX(2px)}
+.shap-label{min-width:0}
+.shap-item button{display:block;font-size:13px;font-weight:750;color:#24485e;white-space:normal;line-height:1.35}
+.shap-item small{font-size:11px;margin-top:5px;color:#7893a3;overflow-wrap:anywhere}
+.shap-visual{display:flex;flex-direction:column;align-items:stretch;min-width:0}
+.shap-value{display:block;text-align:right;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.1px;margin-bottom:5px}
+.shap-value.positive{color:#d36252}.shap-value.negative{color:#0c9185}
+.shap-visual svg{width:100%;height:16px}
+.comparison h3{font-size:16px}.comparison-row{font-size:12px;padding:10px 0}
+.feature-item{padding:18px}.feature-item h3{font-size:14px}.feature-item p{line-height:1.6}
+.feature-list{gap:13px}
+.card,.hero{transition:box-shadow .2s}
+.card:focus-within{box-shadow:0 0 0 3px #0a9f9d22,0 9px 22px #21445a10}
+.button:focus-visible,.nav-item:focus-visible,.chip:focus-visible,.source-tab:focus-visible,.shap-item button:focus-visible{outline:3px solid #69c9c2;outline-offset:2px}
+@media(max-width:760px){.nav-item{font-size:12px;padding:11px}.shap-item{grid-template-columns:minmax(0,1fr) 145px;gap:8px;padding:10px}.shap-value{font-size:11px}.hero p{font-size:12px}.page-heading h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.model-result,.shap-item{transition:none}.model-result:hover,.shap-item:hover{transform:none}}

@@ -1,0 +1,52 @@
+# Bộ dữ liệu gốc và bảng đặc trưng sinh lại được từ nguồn công bố.
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/compphish/
+data/processed/compphish/*
+!data/processed/compphish/preparation.json
+!data/processed/compphish/all_features.csv
+data/app/
+
+# Chỉ giữ ảnh QR minh họa dùng trong README và kiểm thử.
+data/qr_tests/*
+!data/qr_tests/test-example-com-dashboard.png
+
+# Chỉ phát hành gói mô hình đang được ứng dụng nạp.
+models/*
+!models/app_compphish_v2/
+models/app_compphish_v2/*
+!models/app_compphish_v2/*.json
+!models/experiment_compphish_v2/
+models/experiment_compphish_v2/*
+!models/experiment_compphish_v2/*.json
+!models/experiment_compphish_v2/*.joblib
+
+# Số liệu tổng hợp, hình của báo cáo và bản PDF; bỏ log/ảnh render tạm.
+reports/*
+!reports/experiment_compphish_v2/
+reports/experiment_compphish_v2/*
+!reports/experiment_compphish_v2/*.json
+!reports/experiment_compphish_v2/*.csv
+!reports/figures/
+reports/figures/*
+!reports/figures/*.png
+!reports/bao-cao-nghien-cuu-qr-phishing-compphish.pdf
+
+# Môi trường và sản phẩm sinh tại máy chạy.
+.deps/
+.webdeps/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.log
+*.sqlite3
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

@@ -1,0 +1,82 @@
+{
+  "test": {
+    "RF_A": {
+      "threshold": 0.45,
+      "precision": 0.9227614490772386,
+      "recall": 0.9381514940931203,
+      "f1": 0.9303928325292902,
+      "fpr": 0.06936771025168816,
+      "roc_auc": 0.9810857413685499,
+      "average_precision": 0.9791077860650022,
+      "tn": 1516,
+      "fp": 113,
+      "fn": 89,
+      "tp": 1350
+    },
+    "RF_B": {
+      "threshold": 0.41,
+      "precision": 0.9461118690313779,
+      "recall": 0.9638637943015983,
+      "f1": 0.9549053356282272,
+      "fpr": 0.048496009821976674,
+      "roc_auc": 0.9924500806482232,
+      "average_precision": 0.9913951784253906,
+      "tn": 1550,
+      "fp": 79,
+      "fn": 52,
+      "tp": 1387
+    },
+    "XGBoost_A": {
+      "threshold": 0.39,
+      "precision": 0.9173884077281812,
+      "recall": 0.9569145239749827,
+      "f1": 0.936734693877551,
+      "fpr": 0.07612031921424187,
+      "roc_auc": 0.9845985569919088,
+      "average_precision": 0.983537670059729,
+      "tn": 1505,
+      "fp": 124,
+      "fn": 62,
+      "tp": 1377
+    },
+    "XGBoost_B": {
+      "threshold": 0.4,
+      "precision": 0.9546079779917469,
+      "recall": 0.9645587213342599,
+      "f1": 0.9595575527134462,
+      "fpr": 0.040515653775322284,
+      "roc_auc": 0.9931876674127853,
+      "average_precision": 0.9923976479722177,
+      "tn": 1563,
+      "fp": 66,
+      "fn": 51,
+      "tp": 1388
+    }
+  },
+  "counts": {
+    "train": {
+      "total": 9207,
+      "legitimate": 4889,
+      "phishing": 4318,
+      "domains": 7180
+    },
+    "validation": {
+      "total": 3068,
+      "legitimate": 1629,
+      "phishing": 1439,
+      "domains": 2397
+    },
+    "test": {
+      "total": 3068,
+      "legitimate": 1629,
+      "phishing": 1439,
+      "domains": 2398
+    }
+  },
+  "feature_count": {
+    "A": 47,
+    "B": 70
+  },
+  "selection": "XGBoost_B",
+  "warning": "These metrics are from the CompPhish held-out test only; performance on newly collected websites has not been established."
+}

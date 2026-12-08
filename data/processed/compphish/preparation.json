@@ -1,0 +1,159 @@
+{
+  "source": "CompPhish v4",
+  "raw_count": 15358,
+  "kept": 15343,
+  "excluded": [
+    {
+      "serial_number": 202420250774,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420253632,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420253686,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420253813,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420254124,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420254138,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420254273,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420254365,
+      "reason": "empty_html"
+    },
+    {
+      "serial_number": 202420263201,
+      "reason": "duplicate_url",
+      "kept_serial": 202420255828
+    },
+    {
+      "serial_number": 202420263204,
+      "reason": "duplicate_url",
+      "kept_serial": 18900
+    },
+    {
+      "serial_number": 202420263313,
+      "reason": "duplicate_url",
+      "kept_serial": 202420256786
+    },
+    {
+      "serial_number": 202420263314,
+      "reason": "duplicate_url",
+      "kept_serial": 202420256787
+    },
+    {
+      "serial_number": 202420263320,
+      "reason": "duplicate_url",
+      "kept_serial": 202420256820
+    },
+    {
+      "serial_number": 202420263343,
+      "reason": "duplicate_url",
+      "kept_serial": 202420256927
+    },
+    {
+      "serial_number": 202420263361,
+      "reason": "duplicate_url",
+      "kept_serial": 202420256702
+    }
+  ],
+  "feature_count_A": 47,
+  "feature_count_B": 70,
+  "label_counts": {
+    "0": 8147,
+    "1": 7196
+  },
+  "source_sha256": {
+    "Mapping_File.xlsx": "e6dda6a21d925f8aba36090f295b08e9808a5dfe8dd3276bf8cd82022855f14a",
+    "All_Features_threshold90.xlsx": "6e87b7997c2d0e9e3f1e02fd5ee1240442385f9bea5f0a40e46e7b6e43ada21b",
+    "All_HTML.zip": "12440e4f911fabf4ec2c712ae014cb43e638e9a6adc6c7c6a506a8a7df24fcf7",
+    "Data_Dictionary.xlsx": "a4237dd99d7f4a55edc3ffe88a416db77b1734f7c5d52677f8f0c86bf8b88470"
+  },
+  "feature_columns": [
+    "brand_subdomain",
+    "brand_substring_domain",
+    "brand_typo_dom",
+    "fake_tld",
+    "brand_in_path_query",
+    "dots_path",
+    "url_more_than_mean",
+    "domain_more_than_mean",
+    "gibberish",
+    "domain_length",
+    "url_length",
+    "url_contains_ip",
+    "presence_of_url_shortner",
+    "special_characters_count",
+    "no_of_at",
+    "no_of_comma",
+    "no_of_dollar",
+    "no_of_semicolon",
+    "no_of_space",
+    "no_of_ampersand",
+    "no_of_dots",
+    "no_of_equal",
+    "no_of_percent",
+    "no_of_underscore",
+    "no_of_hyphen",
+    "no_of_questionmark",
+    "no_of_colon",
+    "no_of_slashes_inpath",
+    "has_asterisk",
+    "has_or",
+    "has_embedded_url",
+    "uses_https",
+    "num_query_params",
+    "numeric_proportion",
+    "url_entropy",
+    "hostname_digit_ratio",
+    "has_redirections",
+    "has_punycode",
+    "count_www",
+    "count_com",
+    "url_has_high_risk_extension",
+    "has_explicit_port",
+    "total_words_url",
+    "average_length_of_words",
+    "longest_word_length",
+    "shortest_word_length",
+    "presence_of_free_hosting",
+    "no_of_forms",
+    "no_of_Images",
+    "no_of_hyperlinks",
+    "no_of_external_links",
+    "no_of_internal_links",
+    "no_of_null_links",
+    "no_of_selfreference_links",
+    "no_of_empty_links",
+    "EmptyToExternalLinksRatio",
+    "Risky_extensions_In_Html",
+    "presence_of_shorten_url_html",
+    "hidden_elements_html",
+    "Script_loaded_from_ext_domain",
+    "suspicious_inline_js",
+    "is_footer_mismatch",
+    "is_header_mismatch",
+    "is_copyright_mismatch",
+    "is_socials_mismatch",
+    "is_favicon_mismatch",
+    "has_missing_title",
+    "title_mismatch_with_domain",
+    "has_inline_event_handlers",
+    "form_action_external"
+  ],
+  "html_over_app_limit_2MiB": 118
+}
