@@ -1,0 +1,1 @@
+data/raw/CompPhish/CompPhish/All_HTML.zip filter=lfs diff=lfs merge=lfs -text

@@ -1,6 +1,4 @@
-# Bộ dữ liệu gốc và bảng đặc trưng sinh lại được từ nguồn công bố.
-data/raw/*
-!data/raw/.gitkeep
+# Bảng đặc trưng và dữ liệu chạy cục bộ.
 data/processed/*
 !data/processed/compphish/
 data/processed/compphish/*

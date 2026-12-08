@@ -9,8 +9,10 @@
 Yêu cầu Python 3.11 trở lên. Mở PowerShell tại thư mục dự án:
 
 ```powershell
+git lfs install
 git clone https://github.com/sonnguyen181004/QR_URL_MachineLearning.git
 cd QR_URL_MachineLearning
+git lfs pull
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-web.txt
@@ -39,6 +41,7 @@ Các chỉ số này chỉ thuộc tập test CompPhish. Chưa có đánh giá �
 ## Cấu trúc repository
 
 ```text
+data/raw/CompPhish/               Bộ dữ liệu gốc; All_HTML.zip qua Git LFS
 src/app/                         API, suy luận, lịch sử và dashboard
 src/features/compphish_assets/   Bộ trích đặc trưng CompPhish được điều chỉnh
 src/ingestion/                    Kiểm tra và chuẩn hóa URL
@@ -55,7 +58,7 @@ scripts/                          Chuẩn bị dữ liệu, huấn luyện, ch�
 tests/                            Kiểm thử tự động
 ```
 
-`data/raw/CompPhish`, log và lịch sử SQLite hiện **không nằm trong Git**. Bảng đặc trưng và bốn mô hình nghiên cứu v2 được lưu để tái lập đối chứng. Gói XGBoost-A/B cho ứng dụng có thể chạy ngay sau khi cài dependencies. Mã trích đặc trưng lấy từ bản phát hành CompPhish theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) và đã được chỉnh đường dẫn tài nguyên, danh sách hậu tố miền ngoại tuyến; chi tiết nằm trong báo cáo thực nghiệm.
+Bộ dữ liệu gốc được giữ cùng cấu trúc phát hành. `All_HTML.zip` đã nén sẵn, dung lượng khoảng 726 MB và được lưu qua Git LFS; các tệp Excel và ZIP nhỏ hơn nằm trong Git thông thường. Sau khi clone, chạy `git lfs pull` để có nội dung thật của ZIP thay vì tệp con trỏ. Log và lịch sử SQLite không nằm trong Git. Bảng đặc trưng và bốn mô hình nghiên cứu v2 được lưu để tái lập đối chứng. Gói XGBoost-A/B cho ứng dụng có thể chạy ngay sau khi cài dependencies. Mã trích đặc trưng lấy từ bản phát hành CompPhish theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) và đã được chỉnh đường dẫn tài nguyên, danh sách hậu tố miền ngoại tuyến; chi tiết nằm trong báo cáo thực nghiệm.
 
 ## Kiểm thử và tái lập thí nghiệm
 
@@ -64,7 +67,7 @@ python -m unittest discover -s tests -q
 python scripts/smoke_web.py  # chạy sau khi khởi động ứng dụng; cần truy cập example.com
 ```
 
-Để huấn luyện lại từ bảng 70 đặc trưng đã đưa vào repository, cài `requirements-training.txt` rồi chạy `python scripts/train_compphish.py`. Để tái tạo toàn bộ từ dữ liệu gốc, tải CompPhish v4 từ liên kết trên và giải nén vào `data/raw/CompPhish/CompPhish/`, sau đó chạy theo thứ tự:
+Để huấn luyện lại từ bảng 70 đặc trưng đã đưa vào repository, cài `requirements-training.txt` rồi chạy `python scripts/train_compphish.py`. Để tái tạo toàn bộ từ dữ liệu gốc, lấy đủ dữ liệu qua `git lfs pull` rồi chạy theo thứ tự dưới đây. Script chuẩn bị đọc trực tiếp `All_HTML.zip`, không cần giải nén ZIP này:
 
 ```powershell
 python scripts/prepare_compphish.py
