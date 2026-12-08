@@ -88,6 +88,7 @@ Lệnh đóng gói sẽ tạo lại hai model ứng dụng và manifest từ k�
 
 ## Tài liệu
 
+- [Tổng hợp cuối cùng: khái niệm URL/HTML, pipeline, kết quả và 70 đặc trưng (DOCX)](docs/tong-hop-cuoi-cung-qr-url-html-phishing.docx)
 - [Kế hoạch và pipeline](docs/ke-hoach-va-pipeline-compphish.md)
 - [Báo cáo nghiên cứu DOCX](docs/bao-cao-nghien-cuu-qr-phishing-compphish.docx) · [PDF](reports/bao-cao-nghien-cuu-qr-phishing-compphish.pdf)
 - [Báo cáo kết quả và giới hạn](docs/bao-cao-thuc-nghiem-compphish.md)
