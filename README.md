@@ -4,6 +4,23 @@
 
 ![Pipeline ứng dụng](reports/figures/pipeline.png)
 
+## Kết quả thực nghiệm
+
+Kết quả dưới đây được tính trên **3.068 mẫu test CompPhish v4** gồm 1.629 website hợp lệ và 1.439 website phishing. Các tập train, validation và test không giao nhau theo tên miền đăng ký. Cấu hình và ngưỡng dự đoán được chọn trên validation trước khi đánh giá test.
+
+| Mô hình | Đầu vào | Ngưỡng | Precision | Recall | F1 | FPR | FP | FN |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| RF-A | 47 đặc trưng URL | 0,45 | 92,28% | 93,82% | 93,04% | 6,94% | 113 | 89 |
+| XGBoost-A | 47 đặc trưng URL | 0,39 | 91,74% | 95,69% | 93,67% | 7,61% | 124 | 62 |
+| RF-B | 47 URL và 23 HTML | 0,41 | 94,61% | 96,39% | 95,49% | 4,85% | 79 | 52 |
+| XGBoost-B | 47 URL và 23 HTML | 0,40 | **95,46%** | **96,46%** | **95,96%** | **4,05%** | **66** | **51** |
+
+FP là website hợp lệ bị cảnh báo nhầm; FN là website phishing bị bỏ sót. So với XGBoost-A, XGBoost-B tăng F1 **2,28 điểm phần trăm**, giảm FPR **3,56 điểm**, giảm FP từ 124 xuống 66 và FN từ 62 xuống 51 trên cùng tập test. Trên validation, F1 của XGBoost-B là 96,36%; mô hình này được chọn cho nhánh B trước khi xem test. Ứng dụng chạy **XGBoost-A và XGBoost-B**; hai Random Forest là đối chứng nghiên cứu.
+
+![Đối chiếu F1 và FPR trên test](reports/figures/f1_fpr.png)
+
+Số liệu đầy đủ nằm trong [test_metrics.json](reports/experiment_compphish_v2/test_metrics.json) và [báo cáo nghiên cứu](reports/bao-cao-nghien-cuu-qr-phishing-compphish.pdf). Đây là kết quả trên phép chia CompPhish, **chưa phải hiệu năng đã kiểm chứng trên website mới**. B chỉ chạy khi lấy được HTML phù hợp, nên cần đo thêm tỷ lệ bao phủ B khi dùng thực tế.
+
 ## Chạy ứng dụng
 
 Yêu cầu Python 3.11 trở lên. Mở PowerShell tại thư mục dự án:
@@ -27,16 +44,7 @@ Kết quả A vẫn hiển thị khi không lấy được HTML; B sẽ báo ngu
 
 ## Dữ liệu và mô hình
 
-Thí nghiệm dùng [CompPhish v4](https://data.mendeley.com/datasets/fmbs4kp9wz/4). Sau khi loại HTML rỗng và URL trùng, 15.343 mẫu được chia theo tên miền đăng ký: train 9.207, validation 3.068, test 3.068. Cả bốn mô hình RF-A, RF-B, XGBoost-A, XGBoost-B dùng cùng phép chia; chỉ XGBoost-A/B được đóng gói cho ứng dụng. Ngưỡng được chọn trên validation, sau đó mới đánh giá test.
-
-| Mô hình | Đầu vào | F1 trên test | FPR trên test |
-|---|---|---:|---:|
-| RF-A | 47 đặc trưng URL | 93,04% | 6,94% |
-| XGBoost-A | 47 đặc trưng URL | 93,67% | 7,61% |
-| RF-B | 47 URL + 23 HTML | 95,49% | 4,85% |
-| XGBoost-B | 47 URL + 23 HTML | 95,96% | 4,05% |
-
-Các chỉ số này chỉ thuộc tập test CompPhish. Chưa có đánh giá độc lập đủ lớn trên website mới. Khi thiếu HTML, mức bao phủ của B giảm và chỉ A có kết quả.
+Thí nghiệm dùng [CompPhish v4](https://data.mendeley.com/datasets/fmbs4kp9wz/4). Sau khi loại 8 HTML rỗng và 7 URL trùng, còn 15.343 mẫu: train 9.207, validation 3.068 và test 3.068. Bốn tổ hợp dùng cùng phép chia để đối chiếu ảnh hưởng của HTML và thuật toán. Khi thiếu HTML, ứng dụng vẫn trả kết quả A và nêu rõ vì sao B không chạy.
 
 ## Cấu trúc repository
 
